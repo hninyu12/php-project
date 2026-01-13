@@ -1,0 +1,76 @@
+@extends('layouts.admin')
+
+@section('content')
+<style>
+    .bg-light-pink {
+        background-color: #fce4ec;
+    }
+
+    .border-pink {
+        border-color: #f06292 !important;
+    }
+
+    .btn-pink {
+        background-color: #ec407a;
+        border-color: #ec407a;
+        color: white;
+    }
+
+    .btn-pink:hover {
+        background-color: #d81b60;
+        border-color: #d81b60;
+        color: white;
+    }
+
+    .text-pink {
+        color: #ec407a;
+    }
+
+</style>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-pink">
+                <div class="card-header bg-light-pink border-pink">
+                    <h4 class="card-title text-pink mb-0">Create New Blog Post</h4>
+                </div>
+                <div class="card-body">
+                    <form action="{{ route('admin.blogs.store') }}" method="POST" enctype="multipart/form-data">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label text-pink">Title</label>
+                            <input type="text" class="form-control @error('title') is-invalid @enderror" id="title" name="title" value="{{ old('title') }}" required>
+                            @error('title')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="body" class="form-label text-pink">Content (Body)</label>
+                            <textarea class="form-control @error('body') is-invalid @enderror" id="body" name="body" rows="8" required>{{ old('body') }}</textarea>
+                            @error('body')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="image" class="form-label text-pink">Image (Optional)</label>
+                            <input type="file" class="form-control @error('image') is-invalid @enderror" id="image" name="image">
+                            @error('image')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <a href="{{ route('admin.blogs.index') }}" class="btn btn-outline-secondary me-2">Cancel</a>
+                            <button type="submit" class="btn btn-pink shadow">Publish Post</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
